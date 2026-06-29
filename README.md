@@ -1,37 +1,153 @@
-# TrafficMonitorPlugins
-这是用于[TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor)的插件。
+# TrafficMonitor AI Quota Plugins
 
-## 插件下载
+这是一个用于 [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) 的 AI 订阅/额度监控插件集合。
 
-请点击以下链接转到插件下载页面：
+本仓库基于原 `TrafficMonitorPlugins` 工程开发，保留了原工程结构和原有插件源码，并新增 AI 额度监控插件。原 `TrafficMonitorPlugins` 使用 MIT License，本仓库继续保留原许可证和版权声明。
 
-[TrafficMonitor 插件下载](./download/plugin_download.md)
+当前包含两个插件：
 
-## 插件使用说明
+| 插件 | 功能 | 配置方式 |
+| --- | --- | --- |
+| `ZhipuQuota` | 监控智谱 / BigModel Token Plan 剩余额度 | API Key |
+| `XiaomiQuota` | 监控小米 MiMo Token Plan 剩余积分 | Cookie |
 
-根据TrafficMonitor的版本（x86为32位，x64为64位）选择对应版本的插件，下载后解压可得到dll文件，下载后将插件dll放到TrafficMonitor程序所在目录下的`plugins`目录下：
+插件会在 TrafficMonitor 的任务栏显示区域中展示当前剩余额度，并在鼠标悬停提示中显示更详细的使用情况。
 
-![image-20221013203124953](images/image-20221013203124953.png)
+## 功能
 
-重新启动TrafficMonitor后可以在“选项”——“常规设置”——“插件管理”中看到所有的插件：
+### 智谱额度监控
 
-![image-20221013203353499](images/image-20221013203353499.png)
+- 请求智谱开放平台额度接口
+- 显示 5 小时额度或每周额度
+- 鼠标提示中同时展示 5 小时额度和每周额度
+- 不显示 MCP 每月次数
+- 支持手动刷新
+- 支持配置 API Key、刷新间隔和主显示项
 
-要使插件项目显示到任务栏中，请在任务栏窗口上点击鼠标右键，选择“显示设置”。
+### 小米 MiMo 额度监控
 
-![image-20221013203527593](images/image-20221013203527593.png)
+- 请求小米 MiMo token plan usage 接口
+- 使用 Cookie 认证
+- 支持显示“套餐积分”或“补偿积分”
+- 主界面显示剩余百分比，例如 `MiMo 99%`
+- 鼠标提示中显示剩余量、已用量、总量、剩余百分比和已用百分比
+- 支持手动刷新
+- 支持配置 Cookie、刷新间隔和主显示项
 
-![image-20221013203621714](images/image-20221013203621714.png)
+## 下载
 
-此时，“显示设置”中会显示已加载的插件项目，勾选你希望显示在任务栏上的项目，点击确定即可。
+可以在 GitHub Release 页面下载已经编译好的 DLL：
 
-关于更多插件使用的详细说明，请参考以下链接：
+<https://github.com/BaoBaoCoder7/trafficmonitor-ai-quota-plugins/releases>
 
-[插件功能 · zhongyang219/TrafficMonitor Wiki (github.com)](https://github.com/zhongyang219/TrafficMonitor/wiki/插件功能)
+当前 Release 包含：
 
-## 如何开发插件
+```text
+ZhipuQuota.dll
+XiaomiQuota.dll
+```
 
-关于如何开发TrafficMonitor，请参考以下链接：
+## 安装
 
-[插件开发指南 · zhongyang219/TrafficMonitor Wiki (github.com)](https://github.com/zhongyang219/TrafficMonitor/wiki/插件开发指南)
+1. 下载对应插件 DLL。
+2. 将 DLL 放到 `TrafficMonitor.exe` 同级目录下的 `plugins` 文件夹中。
+3. 重启 TrafficMonitor。
+4. 在 TrafficMonitor 的插件管理/显示设置中启用对应显示项。
+5. 打开插件设置，填写 API Key 或 Cookie。
 
+示例目录：
+
+```text
+TrafficMonitor.exe
+plugins\
+  ZhipuQuota.dll
+  XiaomiQuota.dll
+```
+
+## 配置
+
+### ZhipuQuota
+
+配置项：
+
+- `API Key`：智谱开放平台 API Key
+- `Refresh`：刷新间隔，单位为分钟
+- `Display`：主显示项，可选择 5 小时额度或每周额度
+
+配置文件示例：
+
+```ini
+[config]
+api_key=your_api_key_here
+refresh_interval_minutes=10
+display_plan_index=0
+```
+
+### XiaomiQuota
+
+配置项：
+
+- `Cookie`：小米 MiMo 平台请求所需 Cookie
+- `Refresh`：刷新间隔，单位为分钟
+- `Display`：主显示项，可选择套餐积分或补偿积分
+
+配置文件示例：
+
+```ini
+[config]
+cookie=your_cookie_here
+refresh_interval_minutes=10
+display_plan_index=0
+```
+
+Cookie 只填写值，不要带 `Cookie:` 请求头名称。
+
+## 构建
+
+构建环境：
+
+- Windows
+- Visual Studio 2022 或更新版本
+- C++ 桌面开发工具
+- Windows SDK
+
+Visual Studio 2026 可以使用 `v145` 工具集构建。
+
+构建智谱插件：
+
+```powershell
+MSBuild.exe TrafficMonitorPlugins.sln /t:ZhipuQuota /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145
+```
+
+构建小米插件：
+
+```powershell
+MSBuild.exe TrafficMonitorPlugins.sln /t:XiaomiQuota /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145
+```
+
+Release 输出路径：
+
+```text
+bin\x64\Release\ZhipuQuota.dll
+bin\x64\Release\XiaomiQuota.dll
+```
+
+## 安全提醒
+
+插件配置文件会明文保存 API Key 或 Cookie。不要将以下内容提交到 GitHub：
+
+- `ZhipuQuota.ini`
+- `XiaomiQuota.ini`
+- 任何包含真实 API Key、Cookie、Token 的文件
+
+本仓库的 `.gitignore` 已忽略 `*.ini`、`*.env` 和 `*.local`。
+
+## 项目说明
+
+本项目基于 `TrafficMonitorPlugins` 开发，原项目使用 MIT License。
+
+本项目不是智谱、小米或 TrafficMonitor 官方项目。平台接口、认证方式或返回结构变化时，插件解析逻辑可能需要同步调整。
+
+## 许可证
+
+本项目沿用 MIT License。
