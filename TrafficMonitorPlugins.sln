@@ -45,6 +45,16 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LoudnessMeter", "Plugins\Lo
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "KeyboardIndicator", "Plugins\KeyboardIndicator\KeyboardIndicator.vcxproj", "{40967109-40C4-4486-936A-1E0DF2F7F5DD}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ZhipuQuota", "Plugins\ZhipuQuota\ZhipuQuota.vcxproj", "{227622B4-05E4-4326-9BE2-6E1E51E51424}"
+	ProjectSection(ProjectDependencies) = postProject
+		{FC324049-5EF6-4561-ABC6-D2FDD68A8768} = {FC324049-5EF6-4561-ABC6-D2FDD68A8768}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "XiaomiQuota", "Plugins\XiaomiQuota\XiaomiQuota.vcxproj", "{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}"
+	ProjectSection(ProjectDependencies) = postProject
+		{FC324049-5EF6-4561-ABC6-D2FDD68A8768} = {FC324049-5EF6-4561-ABC6-D2FDD68A8768}
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|ARM64EC = Debug|ARM64EC
@@ -199,6 +209,30 @@ Global
 		{40967109-40C4-4486-936A-1E0DF2F7F5DD}.Release|x64.Build.0 = Release|x64
 		{40967109-40C4-4486-936A-1E0DF2F7F5DD}.Release|x86.ActiveCfg = Release|Win32
 		{40967109-40C4-4486-936A-1E0DF2F7F5DD}.Release|x86.Build.0 = Release|Win32
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Debug|ARM64EC.ActiveCfg = Debug|ARM64EC
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Debug|ARM64EC.Build.0 = Debug|ARM64EC
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Debug|x64.ActiveCfg = Debug|x64
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Debug|x64.Build.0 = Debug|x64
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Debug|x86.ActiveCfg = Debug|Win32
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Debug|x86.Build.0 = Debug|Win32
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Release|ARM64EC.ActiveCfg = Release|ARM64EC
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Release|ARM64EC.Build.0 = Release|ARM64EC
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Release|x64.ActiveCfg = Release|x64
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Release|x64.Build.0 = Release|x64
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Release|x86.ActiveCfg = Release|Win32
+		{227622B4-05E4-4326-9BE2-6E1E51E51424}.Release|x86.Build.0 = Release|Win32
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Debug|ARM64EC.ActiveCfg = Debug|ARM64EC
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Debug|ARM64EC.Build.0 = Debug|ARM64EC
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Debug|x64.ActiveCfg = Debug|x64
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Debug|x64.Build.0 = Debug|x64
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Debug|x86.ActiveCfg = Debug|Win32
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Debug|x86.Build.0 = Debug|Win32
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Release|ARM64EC.ActiveCfg = Release|ARM64EC
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Release|ARM64EC.Build.0 = Release|ARM64EC
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Release|x64.ActiveCfg = Release|x64
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Release|x64.Build.0 = Release|x64
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Release|x86.ActiveCfg = Release|Win32
+		{F535E1DA-CE5E-4EE5-8EB4-197B2F812902}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

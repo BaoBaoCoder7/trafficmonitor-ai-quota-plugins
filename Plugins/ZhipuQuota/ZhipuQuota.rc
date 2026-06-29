@@ -1,0 +1,98 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include "winres.h"
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Chinese (Simplified, China) resources
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(936)
+
+IDD_OPTIONS_DIALOG DIALOGEX 0, 0, 260, 118
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Zhipu Quota"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x0
+BEGIN
+    LTEXT           "API Key:",-1,8,12,56,10
+    EDITTEXT        IDC_API_KEY_EDIT,70,10,182,14,ES_AUTOHSCROLL | ES_PASSWORD
+    LTEXT           "Refresh (min):",-1,8,36,56,10
+    EDITTEXT        IDC_REFRESH_INTERVAL_EDIT,70,34,40,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Display:",-1,8,60,56,10
+    COMBOBOX        IDC_DISPLAY_PLAN_COMBO,70,58,120,45,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",IDOK,150,96,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,204,96,48,14
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "Codex"
+            VALUE "FileDescription", "Zhipu Quota Plugin for TrafficMonitor"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "ZhipuQuota.dll"
+            VALUE "LegalCopyright", "Copyright (C) 2026"
+            VALUE "OriginalFilename", "ZhipuQuota.dll"
+            VALUE "ProductName", "Zhipu Quota Plugin for TrafficMonitor"
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_PLUGIN_NAME         "Zhipu Quota"
+    IDS_PLUGIN_DESCRIPTION  "Monitor Zhipu token plan quota."
+    IDS_PLUGIN_ITEM_NAME    "Zhipu Quota"
+    IDS_REFRESH_NOW         "Refresh now"
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+IDD_OPTIONS_DIALOG DIALOGEX 0, 0, 260, 118
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Zhipu Quota"
+FONT 9, "Segoe UI", 400, 0, 0x0
+BEGIN
+    LTEXT           "API Key:",-1,8,12,56,10
+    EDITTEXT        IDC_API_KEY_EDIT,70,10,182,14,ES_AUTOHSCROLL | ES_PASSWORD
+    LTEXT           "Refresh (min):",-1,8,36,56,10
+    EDITTEXT        IDC_REFRESH_INTERVAL_EDIT,70,34,40,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Display:",-1,8,60,56,10
+    COMBOBOX        IDC_DISPLAY_PLAN_COMBO,70,58,120,45,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",IDOK,150,96,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,204,96,48,14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_PLUGIN_NAME         "Zhipu Quota"
+    IDS_PLUGIN_DESCRIPTION  "Monitor Zhipu token plan quota."
+    IDS_PLUGIN_ITEM_NAME    "Zhipu Quota"
+    IDS_REFRESH_NOW         "Refresh now"
+END
