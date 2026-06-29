@@ -160,6 +160,8 @@ cookie=your_cookie_here
 
 不要带 `Cookie:` 这个请求头名称，只填后面的值。
 
+Cookie 可能会过期。插件出现查询失败、返回未登录或额度不更新时，需要重新从浏览器获取新的 Cookie，并在插件设置或 `XiaomiQuota.ini` 中更新。
+
 ## 安全提醒
 
 当前版本会将 Cookie 明文保存到 `XiaomiQuota.ini`。

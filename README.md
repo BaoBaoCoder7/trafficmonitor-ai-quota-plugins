@@ -102,6 +102,8 @@ display_plan_index=0
 
 Cookie 只填写值，不要带 `Cookie:` 请求头名称。
 
+注意：小米 MiMo 的 Cookie 可能会过期。插件出现查询失败、返回未登录或额度不更新时，需要重新从浏览器获取新的 Cookie，并在插件设置或 `XiaomiQuota.ini` 中更新。
+
 ## 构建
 
 构建环境：
